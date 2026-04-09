@@ -4,12 +4,25 @@
   "version": "1.0.0",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "prebuild": "expo prebuild",
+    "prebuild:clean": "expo prebuild --clean",
+    "build:ios": "expo run:ios",
+    "build:android": "expo run:android",
+    "deeplink:ios": "xcrun simctl openurl booted",
+    "deeplink:android": "adb shell am start -a android.intent.action.VIEW -d",
+    "test:deeplink:ios": "xcrun simctl openurl booted \"https://${EXPO_PUBLIC_DUB_DOMAIN:-your-domain.link}/test-slug\"",
+    "test:deeplink:android": "adb shell am start -a android.intent.action.VIEW -d \"https://${EXPO_PUBLIC_DUB_DOMAIN:-your-domain.link}/test-slug\" co.dub.rn.debug",
+    "use:buggy-appdelegate": "node -e \"const f=require('fs');const j=JSON.parse(f.readFileSync('app.json'));j.expo.plugins=j.expo.plugins.map(p=>typeof p==='string'&&p.includes('appdelegate')?'./plugins/with-appdelegate-shortcircuit-bug.js':Array.isArray(p)&&typeof p[0]==='string'&&p[0].includes('appdelegate')?'./plugins/with-appdelegate-shortcircuit-bug.js':p);f.writeFileSync('app.json',JSON.stringify(j,null,2))\"",
+    "use:fixed-appdelegate": "node -e \"const f=require('fs');const j=JSON.parse(f.readFileSync('app.json'));j.expo.plugins=j.expo.plugins.map(p=>typeof p==='string'&&p.includes('appdelegate')?'./plugins/with-appdelegate-fix.js':p);f.writeFileSync('app.json',JSON.stringify(j,null,2))\""
   },
   "dependencies": {
+    "@dub/react-native": "^0.0.2",
     "@expo/vector-icons": "^15.0.3",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native-clipboard/clipboard": "^1.16.3",
     "@react-navigation/native": "^7.1.8",
     "expo": "~54.0.33",
     "expo-constants": "~18.0.13",
@@ -22,11 +35,13 @@
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-worklets": "0.5.1",
+    "react-native-fbsdk-next": "^13.4.3",
     "react-native-reanimated": "~4.1.1",
     "react-native-safe-area-context": "~5.6.0",
     "react-native-screens": "~4.16.0",
-    "react-native-web": "~0.21.0"
+    "react-native-web": "~0.21.0",
+    "react-native-webview": "^13.16.1",
+    "react-native-worklets": "0.5.1"
   },
   "devDependencies": {
     "@types/react": "~19.1.0",
