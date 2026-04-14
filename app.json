@@ -16,6 +16,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "co.dub.rn.debug",
+      "googleServicesFile": "./GoogleService-Info.plist",
       "associatedDomains": ["applinks:your-domain.link"]
     },
     "android": {
@@ -25,6 +26,7 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "co.dub.rn.debug",
+      "googleServicesFile": "./google-services.json",
       "intentFilters": [
         {
           "action": "VIEW",
@@ -47,6 +49,8 @@
     },
     "plugins": [
       "expo-router",
+      "@react-native-firebase/app",
+      "./plugins/with-modular-headers.js",
       [
         "react-native-fbsdk-next",
         {

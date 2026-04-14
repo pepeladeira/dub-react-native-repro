@@ -17,6 +17,7 @@ import {
   trackOpen,
   trackLead,
   trackSale,
+  sendUtmsToFirebase,
   resetFirstLaunch,
 } from '@/lib/dub-debug';
 
@@ -42,6 +43,22 @@ export default function DebugPanel() {
       const url = deepLinkInput.trim() || undefined;
       await trackOpen(url, addEvent);
       await refreshClickId();
+    } catch {
+      // error already logged
+    }
+  };
+
+  const handleTrackOpenWithFirebase = async () => {
+    try {
+      const url = deepLinkInput.trim() || undefined;
+      const result = await trackOpen(url, addEvent);
+      await refreshClickId();
+
+      if (result?.link?.url) {
+        await sendUtmsToFirebase(result.link.url, addEvent);
+      } else {
+        addEvent('firebase_utm_skip', { reason: 'No link URL in trackOpen response' });
+      }
     } catch {
       // error already logged
     }
@@ -122,6 +139,9 @@ export default function DebugPanel() {
         />
         <TouchableOpacity style={styles.button} onPress={handleManualTrackOpen}>
           <Text style={styles.buttonText}>trackOpen()</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={[styles.button, styles.buttonGreen]} onPress={handleTrackOpenWithFirebase}>
+          <Text style={styles.buttonText}>trackOpen() + Firebase UTMs</Text>
         </TouchableOpacity>
       </View>
 
@@ -304,6 +324,9 @@ const styles = StyleSheet.create({
   },
   buttonRed: {
     backgroundColor: '#dc2626',
+  },
+  buttonGreen: {
+    backgroundColor: '#16a34a',
   },
   buttonGray: {
     backgroundColor: '#333',

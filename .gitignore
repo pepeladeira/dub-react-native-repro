@@ -34,6 +34,10 @@ yarn-error.*
 .env
 .env*.local
 
+# Firebase config files (contain project-specific keys)
+GoogleService-Info.plist
+google-services.json
+
 # typescript
 *.tsbuildinfo
 
